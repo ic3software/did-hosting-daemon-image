@@ -1,9 +1,9 @@
-FROM ubuntu:26.10
+FROM ubuntu:26.04
 
 ARG DID_HOSTING_DAEMON_VERSION=0.7.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl ca-certificates libssl3t64 libssl4 \
+    curl ca-certificates libssl3t64 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL "https://fpp.ic3.dev/did-hosting-daemon-k8s/${DID_HOSTING_DAEMON_VERSION}/did-hosting-daemon" -o /usr/local/bin/did-hosting-daemon && \
